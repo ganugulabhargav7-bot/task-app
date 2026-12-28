@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task App</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Task App</h1>
+    <p id="message" role="alert"></p>
+
+    <section id="login-view" hidden>
+      <form id="auth-form">
+        <h2 id="auth-title">Log in</h2>
+        <label id="name-field" hidden>Name <input name="name" autocomplete="name"></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Password <input name="password" type="password" minlength="8" required></label>
+        <button id="auth-submit">Log in</button>
+        <button type="button" class="link" id="auth-switch">Create an account</button>
+      </form>
+    </section>
+
+    <div id="app-view" hidden>
+      <p class="row"><span id="who"></span> <button class="link" id="logout">Log out</button></p>
+
+      <section>
+        <h2>Tasks</h2>
+        <form id="task-form" class="row">
+          <input name="title" aria-label="New task" placeholder="New task" maxlength="200" required>
+          <button>Add</button>
+        </form>
+        <ul id="tasks"></ul>
+      </section>
+
+      <section>
+        <h2>Weather</h2>
+        <form id="weather-form" class="row">
+          <input name="city" aria-label="City" placeholder="City" required>
+          <button>Check</button>
+        </form>
+        <p id="weather"></p>
+      </section>
+
+      <section id="admin" hidden>
+        <h2>Users (admin only)</h2>
+        <ul id="users"></ul>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
